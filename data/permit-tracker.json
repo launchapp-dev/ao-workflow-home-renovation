@@ -1,0 +1,61 @@
+{
+  "project": "Anderson Kitchen + Master Bath Renovation",
+  "address": "4821 Shoal Creek Blvd, Austin, TX 78756",
+  "last_updated": null,
+  "permits": [
+    {
+      "permit_type": "building",
+      "description": "General building permit — structural wall removal, residential remodel",
+      "application_number": "PENDING",
+      "status": "not_submitted",
+      "submitted_date": null,
+      "expected_approval_date": null,
+      "approved_date": null,
+      "fee_paid": null,
+      "inspection_required": true,
+      "inspections_scheduled": [],
+      "notes": ""
+    },
+    {
+      "permit_type": "electrical",
+      "description": "Electrical permit — new circuits, panel work, GFCI, heated floor",
+      "application_number": "PENDING",
+      "status": "not_submitted",
+      "submitted_date": null,
+      "expected_approval_date": null,
+      "approved_date": null,
+      "fee_paid": null,
+      "inspection_required": true,
+      "inspections_scheduled": [],
+      "notes": ""
+    },
+    {
+      "permit_type": "plumbing",
+      "description": "Plumbing permit — kitchen and bath new plumbing, relocations",
+      "application_number": "PENDING",
+      "status": "not_submitted",
+      "submitted_date": null,
+      "expected_approval_date": null,
+      "approved_date": null,
+      "fee_paid": null,
+      "inspection_required": true,
+      "inspections_scheduled": [],
+      "notes": ""
+    },
+    {
+      "permit_type": "mechanical",
+      "description": "Mechanical permit — range hood, exhaust fans",
+      "application_number": "PENDING",
+      "status": "not_submitted",
+      "submitted_date": null,
+      "expected_approval_date": null,
+      "approved_date": null,
+      "fee_paid": null,
+      "inspection_required": false,
+      "inspections_scheduled": [],
+      "notes": ""
+    }
+  ],
+  "all_permits_approved": false,
+  "construction_cleared_to_start": false
+}

@@ -1,0 +1,137 @@
+{
+  "contractor": {
+    "name": "ACM Construction LLC",
+    "contact": "Alex Martinez",
+    "phone": "(512) 445-8832",
+    "email": "alex@acmconstruction.com",
+    "website": "acmconstruction.com",
+    "license_number": "TRCC-45821",
+    "license_type": "Texas Residential Contractor",
+    "license_expiry": "2027-06-30",
+    "insurance": {
+      "gl_carrier": "Travelers Insurance",
+      "gl_policy": "TRV-8847291",
+      "gl_coverage": 1000000,
+      "gl_expiry": "2026-12-31",
+      "wc_carrier": "Texas Mutual",
+      "wc_policy": "TXM-449201",
+      "wc_expiry": "2026-12-31"
+    },
+    "years_in_business": 12,
+    "crew_size": 4,
+    "subcontractors": {
+      "plumbing": "Rivera Plumbing (Lic: M-18847)",
+      "electrical": "Bright Electric Co (Lic: TECL-34921)",
+      "tile": "Austin Tile Works (in-house)"
+    }
+  },
+  "bid": {
+    "submitted_date": "2026-03-20",
+    "proposed_start_date": "2026-04-14",
+    "proposed_completion_date": "2026-07-12",
+    "total_bid": 78400,
+    "payment_schedule": [
+      { "milestone": "Contract signing", "pct": 10, "amount": 7840 },
+      { "milestone": "Demo complete", "pct": 20, "amount": 15680 },
+      { "milestone": "Rough-in inspection passed", "pct": 25, "amount": 19600 },
+      { "milestone": "Cabinets and countertops installed", "pct": 25, "amount": 19600 },
+      { "milestone": "Substantial completion", "pct": 10, "amount": 7840 },
+      { "milestone": "Final punch list complete", "pct": 10, "amount": 7840 }
+    ],
+    "line_items": {
+      "kitchen": {
+        "demolition": 2400,
+        "structural_wall_removal": 4200,
+        "rough_in_plumbing": 3800,
+        "rough_in_electrical": 4600,
+        "drywall": 2800,
+        "cabinets_allowance": 12000,
+        "countertops_allowance": 5800,
+        "backsplash_tile_allowance": 2400,
+        "appliances_allowance": 8500,
+        "flooring_allowance": 3200,
+        "plumbing_fixtures_allowance": 1400,
+        "lighting_allowance": 1800,
+        "kitchen_subtotal": 52900
+      },
+      "master_bath": {
+        "demolition": 1400,
+        "structural_toilet_closet": 1200,
+        "rough_in_plumbing": 4200,
+        "rough_in_electrical": 2600,
+        "waterproofing": 1800,
+        "shower_tile_allowance": 4200,
+        "floor_tile_heated_allowance": 2100,
+        "vanity_allowance": 3200,
+        "plumbing_fixtures_allowance": 3800,
+        "lighting_allowance": 1400,
+        "bath_subtotal": 25900
+      },
+      "shared": {
+        "permits": 2400,
+        "paint": 1800,
+        "cleanup_and_dumpster": 800,
+        "gc_overhead_and_profit": 0
+      },
+      "notes": "GC O&P included in above line items at approximately 18%"
+    },
+    "inclusions": [
+      "All labor as described",
+      "All permits pulled in contractor name",
+      "Dumpster for debris",
+      "Final cleaning"
+    ],
+    "exclusions": [
+      "Owner-supplied fixtures beyond allowances",
+      "Asbestos abatement (separate contractor if needed)",
+      "Engineering fees for LVL beam design"
+    ]
+  },
+  "references": [
+    {
+      "name": "Jennifer Walsh",
+      "phone": "(512) 334-9021",
+      "project": "Kitchen remodel, Tarrytown, $62K",
+      "year": 2024,
+      "rating": {
+        "timeline": 9,
+        "budget": 8,
+        "quality": 9,
+        "communication": 9,
+        "cleanliness": 8,
+        "would_rehire": true
+      },
+      "comments": "Alex was great to work with. Finished 3 days early. One change order for $800 that was legitimate."
+    },
+    {
+      "name": "Mark Thompson",
+      "phone": "(512) 891-4477",
+      "project": "Master bath gut renovation, $31K",
+      "year": 2025,
+      "rating": {
+        "timeline": 8,
+        "budget": 9,
+        "quality": 9,
+        "communication": 8,
+        "cleanliness": 9,
+        "would_rehire": true
+      },
+      "comments": "Very professional crew. Quality of tile work was excellent."
+    },
+    {
+      "name": "Lisa Chen",
+      "phone": "(512) 551-2248",
+      "project": "Kitchen + 2 bathrooms full renovation, $95K",
+      "year": 2024,
+      "rating": {
+        "timeline": 7,
+        "budget": 8,
+        "quality": 9,
+        "communication": 9,
+        "cleanliness": 8,
+        "would_rehire": true
+      },
+      "comments": "Ran about 2 weeks over due to cabinet delivery delay (not their fault). Communication throughout was excellent."
+    }
+  ]
+}

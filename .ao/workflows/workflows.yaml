@@ -1,0 +1,80 @@
+default_workflow_ref: renovation-pipeline
+
+workflows:
+  - id: renovation-pipeline
+    name: "Full Renovation Lifecycle"
+    description: "Complete pipeline from initial scoping through project closeout — runs once per renovation project"
+    phases:
+      - scope-project
+      - approve-scope:
+          on_verdict:
+            revise:
+              target: scope-project
+          max_rework_attempts: 3
+      - evaluate-contractors:
+          on_verdict:
+            negotiate:
+              target: evaluate-contractors
+            rebid:
+              target: evaluate-contractors
+          max_rework_attempts: 2
+      - approve-contractor:
+          on_verdict:
+            reject:
+              target: evaluate-contractors
+      - prepare-permits
+      - track-permits:
+          on_verdict:
+            corrections:
+              target: prepare-permits
+            pending:
+              target: track-permits
+          max_rework_attempts: 5
+      - manage-construction
+      - conduct-inspection:
+          on_verdict:
+            fix:
+              target: manage-construction
+            fail:
+              target: manage-construction
+          max_rework_attempts: 3
+      - manage-closeout
+    post_success:
+      merge:
+        strategy: squash
+        target_branch: main
+        create_pr: true
+        auto_merge: true
+        cleanup_worktree: true
+
+  - id: construction-cycle
+    name: "Weekly Construction Monitor"
+    description: "Weekly check during active construction — review progress, run inspections if ready, update closeout status"
+    phases:
+      - manage-construction
+      - conduct-inspection:
+          on_verdict:
+            fix:
+              target: manage-construction
+            fail:
+              target: manage-construction
+          max_rework_attempts: 3
+      - manage-closeout
+
+  - id: permit-check
+    name: "Permit Status Check"
+    description: "Bi-weekly check on permit application status and process any correction notices"
+    phases:
+      - track-permits:
+          on_verdict:
+            corrections:
+              target: prepare-permits
+            pending:
+              target: track-permits
+          max_rework_attempts: 5
+
+  - id: punch-list-closeout
+    name: "Punch List Closeout"
+    description: "Lightweight workflow for tracking punch list resolution after substantial completion"
+    phases:
+      - manage-closeout

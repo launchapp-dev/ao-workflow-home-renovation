@@ -1,0 +1,125 @@
+{
+  "contractor": {
+    "name": "Premium Remodeling Group",
+    "contact": "Brian Kowalski",
+    "phone": "(512) 739-1100",
+    "email": "brian@premiumremodeling.com",
+    "website": "premiumremodelinggroup.com",
+    "license_number": "TRCC-29183",
+    "license_type": "Texas Residential Contractor",
+    "license_expiry": "2028-03-15",
+    "insurance": {
+      "gl_carrier": "Liberty Mutual",
+      "gl_policy": "LM-77291843",
+      "gl_coverage": 2000000,
+      "gl_expiry": "2026-09-30",
+      "wc_carrier": "Hartford Fire",
+      "wc_policy": "HF-882911",
+      "wc_expiry": "2026-09-30",
+      "umbrella_coverage": 2000000
+    },
+    "years_in_business": 22,
+    "crew_size": 8,
+    "subcontractors": {
+      "plumbing": "Austin Master Plumbing (Lic: M-22091)",
+      "electrical": "Capital City Electric (Lic: TECL-18820)",
+      "tile": "Artisan Tile Studio",
+      "cabinets": "Signature Cabinetry (factory direct)"
+    }
+  },
+  "bid": {
+    "submitted_date": "2026-03-18",
+    "proposed_start_date": "2026-04-28",
+    "proposed_completion_date": "2026-07-28",
+    "total_bid": 97500,
+    "payment_schedule": [
+      { "milestone": "Contract signing", "pct": 15, "amount": 14625 },
+      { "milestone": "Demo complete", "pct": 20, "amount": 19500 },
+      { "milestone": "Rough-in inspection passed", "pct": 25, "amount": 24375 },
+      { "milestone": "Cabinets and countertops installed", "pct": 25, "amount": 24375 },
+      { "milestone": "Final completion", "pct": 15, "amount": 14625 }
+    ],
+    "line_items": {
+      "kitchen": {
+        "demolition": 3200,
+        "structural_wall_removal": 5800,
+        "rough_in_plumbing": 4900,
+        "rough_in_electrical": 6200,
+        "drywall": 3500,
+        "cabinets_allowance": 15000,
+        "countertops_allowance": 7500,
+        "backsplash_tile_allowance": 3500,
+        "appliances_allowance": 10000,
+        "flooring_allowance": 4500,
+        "plumbing_fixtures_allowance": 2000,
+        "lighting_allowance": 2500,
+        "kitchen_subtotal": 68600
+      },
+      "master_bath": {
+        "demolition": 2000,
+        "structural_toilet_closet": 1800,
+        "rough_in_plumbing": 5500,
+        "rough_in_electrical": 3200,
+        "waterproofing": 2200,
+        "shower_tile_allowance": 5800,
+        "floor_tile_heated_allowance": 2800,
+        "vanity_allowance": 4500,
+        "plumbing_fixtures_allowance": 4800,
+        "lighting_allowance": 2200,
+        "bath_subtotal": 34800
+      },
+      "shared": {
+        "permits": 2800,
+        "paint": 2200,
+        "cleanup_and_dumpster": 1200,
+        "project_management": 0
+      },
+      "notes": "Premium finish work and best-in-class subcontractors. 25% GC margin built in."
+    },
+    "inclusions": [
+      "All labor as described",
+      "All permits and fees",
+      "Design consultation (2 sessions with in-house designer)",
+      "3D renderings",
+      "2-year workmanship warranty",
+      "Final deep cleaning",
+      "Project management software access for homeowner"
+    ],
+    "exclusions": [
+      "Asbestos abatement",
+      "Structural engineering fees"
+    ]
+  },
+  "references": [
+    {
+      "name": "Robert Dunning",
+      "phone": "(512) 448-9912",
+      "project": "Full kitchen + 3 bath renovation, $140K",
+      "year": 2024,
+      "rating": {
+        "timeline": 9,
+        "budget": 7,
+        "quality": 10,
+        "communication": 9,
+        "cleanliness": 10,
+        "would_rehire": true
+      },
+      "comments": "Outstanding quality but ran $8K over budget. All changes were approved. Not cheap but worth it."
+    },
+    {
+      "name": "Patricia Nguyen",
+      "phone": "(512) 203-7744",
+      "project": "Master bath + powder room, $55K",
+      "year": 2025,
+      "rating": {
+        "timeline": 10,
+        "budget": 8,
+        "quality": 10,
+        "communication": 10,
+        "cleanliness": 10,
+        "would_rehire": true
+      },
+      "comments": "Absolutely flawless. The tile work is museum-quality. They send daily photo updates."
+    }
+  ]
+}

@@ -1,0 +1,215 @@
+# Master Construction Schedule — Anderson Renovation
+# Target Start: 2026-04-15 | Target Completion: 2026-07-15
+# Total Duration: 12 weeks (60 business days)
+
+phases:
+  - id: pre-construction
+    name: "Pre-Construction Setup"
+    weeks: "1"
+    planned_start: "2026-04-15"
+    planned_end: "2026-04-21"
+    tasks:
+      - description: "Site protection setup — dust barriers, floor protection"
+        trade: general
+        duration_days: 1
+      - description: "Material delivery — cabinets, tile (long lead items)"
+        trade: general
+        duration_days: 2
+        notes: "Cabinets ordered 6 weeks prior, confirm delivery"
+      - description: "Asbestos testing (required for 1978 construction)"
+        trade: testing
+        duration_days: 3
+        critical: true
+        notes: "Must clear before demo. Results in 48hrs typical."
+
+  - id: demolition
+    name: "Demolition"
+    weeks: "2"
+    planned_start: "2026-04-22"
+    planned_end: "2026-04-28"
+    depends_on: [pre-construction]
+    tasks:
+      - description: "Kitchen demo — cabinets, countertops, appliances, flooring"
+        trade: general
+        duration_days: 2
+      - description: "Wall removal between kitchen and dining room"
+        trade: structural
+        duration_days: 1
+        permit_required: true
+      - description: "Master bath demo — tile, vanity, fixtures, tub"
+        trade: general
+        duration_days: 2
+      - description: "Debris haul-away"
+        trade: general
+        duration_days: 1
+
+  - id: structural
+    name: "Structural / Framing"
+    weeks: "2-3"
+    planned_start: "2026-04-28"
+    planned_end: "2026-05-05"
+    depends_on: [demolition]
+    tasks:
+      - description: "Install LVL beam for wall opening (kitchen)"
+        trade: structural
+        duration_days: 2
+        inspection_required: framing
+      - description: "Reframe toilet closet in master bath"
+        trade: general
+        duration_days: 1
+      - description: "Framing inspection"
+        trade: inspection
+        duration_days: 1
+        critical: true
+
+  - id: rough-in
+    name: "Rough-In MEP"
+    weeks: "3-5"
+    planned_start: "2026-05-06"
+    planned_end: "2026-05-26"
+    depends_on: [structural]
+    tasks:
+      - description: "Kitchen rough-in plumbing — island sink, dishwasher"
+        trade: plumbing
+        duration_days: 3
+      - description: "Master bath rough-in plumbing — shower, tub, double vanity"
+        trade: plumbing
+        duration_days: 4
+      - description: "Kitchen electrical rough-in — new circuits for appliances, island"
+        trade: electrical
+        duration_days: 3
+      - description: "Master bath electrical rough-in — heated floor, lighting, GFCI"
+        trade: electrical
+        duration_days: 2
+      - description: "Range hood duct installation"
+        trade: mechanical
+        duration_days: 1
+      - description: "Master bath exhaust fan rough-in"
+        trade: mechanical
+        duration_days: 1
+      - description: "Rough-in inspection (plumbing, electrical, mechanical)"
+        trade: inspection
+        duration_days: 1
+        critical: true
+
+  - id: insulation-drywall
+    name: "Insulation & Drywall"
+    weeks: "5-6"
+    planned_start: "2026-05-27"
+    planned_end: "2026-06-09"
+    depends_on: [rough-in]
+    tasks:
+      - description: "Insulation — exterior walls and ceiling where opened"
+        trade: insulation
+        duration_days: 2
+      - description: "Drywall hang and tape"
+        trade: drywall
+        duration_days: 4
+      - description: "Drywall finish (3 coats)"
+        trade: drywall
+        duration_days: 4
+        notes: "Each coat requires 24hr dry time"
+
+  - id: tile-flooring
+    name: "Tile & Flooring"
+    weeks: "7-8"
+    planned_start: "2026-06-10"
+    planned_end: "2026-06-23"
+    depends_on: [insulation-drywall]
+    tasks:
+      - description: "Master bath shower tile — floor and walls"
+        trade: tile
+        duration_days: 4
+      - description: "Master bath floor tile with heated floor mat installation"
+        trade: tile
+        duration_days: 3
+      - description: "Kitchen backsplash tile"
+        trade: tile
+        duration_days: 2
+      - description: "Kitchen hardwood flooring install"
+        trade: flooring
+        duration_days: 3
+
+  - id: cabinets-countertops
+    name: "Cabinets & Countertops"
+    weeks: "8-10"
+    planned_start: "2026-06-17"
+    planned_end: "2026-07-07"
+    depends_on: [tile-flooring]
+    tasks:
+      - description: "Kitchen cabinet installation"
+        trade: cabinets
+        duration_days: 4
+      - description: "Master bath vanity installation"
+        trade: cabinets
+        duration_days: 2
+      - description: "Countertop template measurement"
+        trade: countertops
+        duration_days: 1
+        notes: "Must wait for cabinets to be set. Fabrication takes 7-10 days."
+      - description: "Countertop fabrication (off-site)"
+        trade: countertops
+        duration_days: 8
+        notes: "Off-site lead time — critical path"
+      - description: "Countertop installation"
+        trade: countertops
+        duration_days: 1
+
+  - id: finish-work
+    name: "Finish Plumbing & Electrical"
+    weeks: "10-11"
+    planned_start: "2026-07-01"
+    planned_end: "2026-07-14"
+    depends_on: [cabinets-countertops]
+    tasks:
+      - description: "Kitchen appliance installation (range, dishwasher, refrigerator)"
+        trade: general
+        duration_days: 2
+      - description: "Kitchen plumbing trim-out (faucets, disposal, dishwasher hook-up)"
+        trade: plumbing
+        duration_days: 2
+      - description: "Master bath plumbing trim-out (shower, tub, faucets, toilets)"
+        trade: plumbing
+        duration_days: 3
+      - description: "Kitchen electrical trim-out (devices, fixtures, under-cabinet lights)"
+        trade: electrical
+        duration_days: 2
+      - description: "Master bath electrical trim-out (heated floor thermostat, fixtures, fans)"
+        trade: electrical
+        duration_days: 2
+      - description: "Paint — all rooms (after all rough work complete)"
+        trade: paint
+        duration_days: 5
+      - description: "Hardware and accessories installation"
+        trade: general
+        duration_days: 1
+      - description: "Final inspections (plumbing, electrical, building)"
+        trade: inspection
+        duration_days: 1
+        critical: true
+
+  - id: punch-list
+    name: "Punch List & Closeout"
+    weeks: "12"
+    planned_start: "2026-07-08"
+    planned_end: "2026-07-15"
+    depends_on: [finish-work]
+    tasks:
+      - description: "Homeowner walkthrough and punch list generation"
+        trade: general
+        duration_days: 1
+      - description: "Punch list completion"
+        trade: general
+        duration_days: 3
+      - description: "Final homeowner acceptance walkthrough"
+        trade: general
+        duration_days: 1
+      - description: "Site cleanup and debris removal"
+        trade: general
+        duration_days: 1
+
+critical_path:
+  - asbestos-testing
+  - rough-in-inspection
+  - countertop-fabrication
+  - final-inspections

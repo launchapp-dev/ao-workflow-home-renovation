@@ -1,0 +1,125 @@
+# Detailed Budget — Anderson Kitchen + Master Bath Renovation
+# Total Budget: $85,000 (including 12% contingency)
+
+total_budget: 85000
+contingency_budget: 9180  # 12% of base budget
+base_budget: 75820
+
+kitchen:
+  allocation: 52000
+  line_items:
+    - category: "Demolition"
+      budget: 2500
+      notes: "Kitchen demo, haul-away, asbestos abatement if needed"
+    - category: "Structural (wall removal)"
+      budget: 4500
+      notes: "LVL beam, posts, shoring, engineer stamp"
+    - category: "Rough-in Plumbing"
+      budget: 3500
+      notes: "Island sink, dishwasher connection, reroute as needed"
+    - category: "Rough-in Electrical"
+      budget: 4500
+      notes: "New circuits for range, dishwasher, refrigerator, island, GFCI, USB outlets"
+    - category: "Insulation & Drywall"
+      budget: 3000
+      notes: "New drywall where opened, tape and finish"
+    - category: "Cabinets"
+      budget: 12000
+      notes: "Semi-custom or custom cabinets — uppers and lowers, pantry"
+      allowance: true
+    - category: "Countertops"
+      budget: 6000
+      notes: "Quartz countertops including island"
+      allowance: true
+    - category: "Tile (backsplash)"
+      budget: 2500
+      notes: "Material and labor"
+      allowance: true
+    - category: "Appliances"
+      budget: 8000
+      notes: "Range, dishwasher, refrigerator, range hood, disposal"
+      allowance: true
+    - category: "Flooring"
+      budget: 3500
+      notes: "Hardwood or LVP to match existing or new"
+      allowance: true
+    - category: "Plumbing Fixtures"
+      budget: 1500
+      notes: "Faucets, sink, pot filler"
+      allowance: true
+    - category: "Lighting"
+      budget: 2000
+      notes: "Pendants, recessed, under-cabinet"
+      allowance: true
+
+master_bath:
+  allocation: 28000
+  line_items:
+    - category: "Demolition"
+      budget: 1500
+      notes: "Bath demo, haul-away"
+    - category: "Structural (toilet closet)"
+      budget: 1500
+      notes: "Reframe toilet closet"
+    - category: "Rough-in Plumbing"
+      budget: 4000
+      notes: "Shower, tub, double vanity, toilet closet"
+    - category: "Rough-in Electrical"
+      budget: 2500
+      notes: "Heated floor, lighting, GFCI, exhaust fans"
+    - category: "Waterproofing"
+      budget: 1500
+      notes: "Schluter or RedGard system for shower and wet areas"
+    - category: "Tile — Shower"
+      budget: 4500
+      notes: "Large format tile, niche, bench — material and labor"
+      allowance: true
+    - category: "Tile — Floor"
+      budget: 2000
+      notes: "Heated floor mat + floor tile — material and labor"
+      allowance: true
+    - category: "Vanity & Mirrors"
+      budget: 3500
+      notes: "72-inch double vanity, mirrors, accessories"
+      allowance: true
+    - category: "Plumbing Fixtures"
+      budget: 3500
+      notes: "Shower system, faucets, tub filler, toilets"
+      allowance: true
+    - category: "Lighting & Electrical Fixtures"
+      budget: 1500
+      notes: "Vanity lights, recessed, exhaust fans"
+      allowance: true
+
+shared_costs:
+  allocation: 5820
+  line_items:
+    - category: "Permits"
+      budget: 2500
+      notes: "All permit fees, inspection fees"
+    - category: "Project Management / GC Overhead"
+      budget: 1500
+      notes: "GC site management above line items"
+    - category: "Paint"
+      budget: 1820
+      notes: "Both rooms, ceilings, doors"
+
+payment_schedule:
+  - milestone: "Contract signing"
+    pct: 10
+    amount: 7582
+  - milestone: "Demo complete / rough-in start"
+    pct: 25
+    amount: 18955
+  - milestone: "Rough-in inspection passed"
+    pct: 25
+    amount: 18955
+  - milestone: "Cabinets and countertops installed"
+    pct: 25
+    amount: 18955
+  - milestone: "Substantial completion"
+    pct: 10
+    amount: 7582
+  - milestone: "Final punch list complete"
+    pct: 5
+    amount: 3791

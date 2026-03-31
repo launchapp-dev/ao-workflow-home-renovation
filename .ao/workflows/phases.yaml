@@ -1,0 +1,232 @@
+phases:
+  scope-project:
+    mode: agent
+    agent: design-advisor
+    directive: |
+      Read config/project-brief.yaml to understand the homeowner's renovation goals, style preferences,
+      room dimensions, and budget constraints.
+
+      Generate a complete scope document for the renovation:
+      1. Break down work room-by-room (kitchen + master bath)
+      2. For each room, list all scope items with: task description, trade (demo/plumbing/electrical/finish),
+         permit_required (bool), estimated_cost_low, estimated_cost_high
+      3. Generate material selections at three tiers for major items:
+         - budget: cost-effective options, good quality
+         - mid: best-value options, what most homeowners choose
+         - premium: high-end options, maximum quality/aesthetics
+      4. Write data/scope-document.json
+      5. Write data/material-selections.json
+
+      Flag any scope items that suggest hidden issues (old cast iron plumbing, knob-and-tube electrical,
+      asbestos-era materials) with a discovery_risk field.
+    capabilities:
+      mutates_state: true
+      writes_files: true
+
+  approve-scope:
+    mode: manual
+    directive: |
+      Review the renovation scope document and material selections before committing to contractor bids.
+
+      Files to review:
+      - data/scope-document.json — complete scope with cost estimates
+      - data/material-selections.json — material choices at three price tiers
+
+      Consider:
+      - Does the scope cover everything you want done?
+      - Are the cost estimates within your budget range?
+      - Which material tier fits your budget and goals?
+      - Are there scope items you want to add, remove, or modify?
+
+      Verdict options:
+      - approve: Proceed to contractor bidding with this scope
+      - revise: Scope needs changes (add notes on what to change)
+    decision_contract:
+      required_fields: [verdict, reasoning]
+
+  evaluate-contractors:
+    mode: agent
+    agent: contractor-evaluator
+    directive: |
+      Evaluate all contractor bids in data/contractor-bids/ against the approved scope in data/scope-document.json.
+      Load minimum qualification requirements from config/contractor-requirements.yaml.
+
+      For each contractor:
+      1. Verify qualifications: license type, license number validity, insurance coverage ($1M GL minimum,
+         workers comp for crews), years in business, project size experience
+      2. Analyze bid completeness: does their scope match all items in scope-document.json?
+         Flag missing scope items as significant red flags
+      3. Analyze pricing: calculate per-item costs, effective markup, compare to Austin market rates
+      4. Score references: read reference notes in the bid file, score on timeline/budget/quality/communication
+      5. Check availability: does their proposed start date work with homeowner timeline?
+
+      Write data/contractor-comparison.json with:
+      - contractors array with: name, overall_score (1-10), qualification_score, bid_score, reference_score,
+        availability_score, total_bid, missing_scope_items[], notable_concerns[], recommendation
+
+      Produce a decision with verdict and reasoning.
+    capabilities:
+      mutates_state: true
+      writes_files: true
+    decision_contract:
+      required_fields: [verdict, recommended_contractor, reasoning, negotiation_points]
+
+  approve-contractor:
+    mode: manual
+    directive: |
+      Review the contractor evaluation and make your selection.
+
+      File to review:
+      - data/contractor-comparison.json — side-by-side comparison with scores and recommendation
+
+      The evaluator's recommendation is based on qualifications, pricing, and references.
+      You may override the recommendation if you have personal reasons to prefer a different contractor.
+
+      Verdict options:
+      - approve: Proceed with the recommended (or your chosen) contractor
+      - reject: Re-evaluate — either wait for more bids or reconsider evaluation criteria
+    decision_contract:
+      required_fields: [verdict, selected_contractor, reasoning]
+
+  prepare-permits:
+    mode: agent
+    agent: permit-specialist
+    directive: |
+      Prepare all required permit applications for the renovation based on the approved scope.
+
+      Steps:
+      1. Read data/scope-document.json — identify all scope items with permit_required: true
+      2. Read config/permit-requirements.yaml — understand Austin DSD requirements for each permit type
+      3. Read data/contractor-comparison.json — get the selected contractor's license numbers
+
+      Create permit application documents in data/permit-applications/:
+      - building-permit.md — general building permit for structural and finish work
+      - electrical-permit.md — if electrical work is in scope
+      - plumbing-permit.md — if plumbing work is in scope
+      - mechanical-permit.md — if HVAC work is in scope
+      - hoa-approval.md — if HOA applies (check project-brief.yaml)
+
+      Each application document should include:
+        Project address, owner name, contractor name + license, description of work, valuation of work,
+        code sections applicable, list of work items
+
+      Write data/permit-tracker.json with entry for each permit:
+        permit_type, application_number (use "PENDING"), status: "not_submitted", submitted_date: null,
+        expected_approval_date: null, notes: ""
+    capabilities:
+      mutates_state: true
+      writes_files: true
+
+  track-permits:
+    mode: agent
+    agent: permit-specialist
+    directive: |
+      Check the current status of all permit applications and process any updates.
+
+      Steps:
+      1. Read data/permit-tracker.json for current permit status
+      2. Check data/incoming/permit-updates/ for any new status files from the permit office
+         (files named permit-update-{type}-{date}.json)
+      3. For each update file found:
+         - Update the matching permit in permit-tracker.json with new status and notes
+         - If status is "corrections_needed": read the correction requirements and draft a response
+           document in data/permit-applications/correction-response-{type}.md
+         - If status is "approved": update approved_date field
+      4. Calculate overall readiness: are all required permits approved?
+
+      Write updated data/permit-tracker.json.
+      Produce a decision verdict based on current permit state.
+    capabilities:
+      mutates_state: true
+      writes_files: true
+    decision_contract:
+      required_fields: [verdict, permits_approved, permits_pending, permits_needing_corrections, reasoning]
+
+  manage-construction:
+    mode: agent
+    agent: project-manager
+    directive: |
+      Review current construction progress and produce an updated status report.
+
+      Steps:
+      1. Read config/construction-schedule.yaml for the master schedule
+      2. Read all files in data/daily-logs/ for contractor progress reports
+         (newest files take precedence for current status)
+      3. Read data/permit-tracker.json to confirm which inspections are scheduled
+      4. Read data/progress-report.json if it exists for baseline comparison
+
+      Analyze:
+      - Current phase completion percentage vs planned
+      - Schedule variance in days (positive = ahead, negative = behind)
+      - Budget burn: total actual costs vs planned costs to date
+      - Any active issues blocking progress (material delays, subcontractor no-shows, weather)
+      - Upcoming inspection milestones that need scheduling
+
+      Write data/progress-report.json with full status.
+      Write reports/weekly-update-{date}.md where {date} is today's date in YYYY-MM-DD format.
+
+      If there are active stop-work issues or critical budget overruns > 20%, note them prominently
+      in the report with recommended homeowner actions.
+    capabilities:
+      mutates_state: true
+      writes_files: true
+
+  conduct-inspection:
+    mode: agent
+    agent: inspector
+    directive: |
+      Evaluate inspection results and determine if construction can proceed.
+
+      Steps:
+      1. Read data/progress-report.json to understand current construction phase
+      2. Read all files in data/incoming/inspection-results/ for inspection reports
+         (files named inspection-{type}-{date}.json — types: rough-in, framing, final)
+      3. Read config/building-codes.yaml for applicable code requirements
+      4. Read data/punch-list.json if it exists (to merge new items with existing)
+
+      For each inspection item:
+      - Code compliance: does work meet IRC 2021 and Austin local amendments?
+      - Quality standard: is workmanship within acceptable tolerances?
+      - Safety: any immediate safety concerns?
+
+      Write data/inspection-results.json with complete findings.
+      Write/update data/punch-list.json adding new deficiency items.
+
+      Verdict guidance:
+      - pass: All required inspections passed, no code violations, minor punch items only
+      - fix: Deficiencies require correction before next phase — specify items in punch-list.json
+      - fail: Critical/safety violations found — construction must stop until resolved
+    capabilities:
+      mutates_state: true
+      writes_files: true
+    decision_contract:
+      required_fields: [verdict, passed_items_count, failed_items_count, critical_issues, reasoning]
+
+  manage-closeout:
+    mode: agent
+    agent: closeout-coordinator
+    directive: |
+      Manage the project closeout process from punch list resolution to final documentation.
+
+      Steps:
+      1. Read data/punch-list.json for all outstanding punch list items
+      2. Read data/progress-report.json for final construction status
+      3. Read data/permit-tracker.json to confirm all permits are closed
+      4. Check data/incoming/ for any punch list resolution confirmations
+         (files named punch-resolution-{item-id}-{date}.json)
+
+      Process punch list:
+      - Update items with resolution confirmations to status: "complete"
+      - Items confirmed by homeowner inspection: status → "verified"
+      - Flag any items still open that block final acceptance
+
+      Generate closeout package:
+      - data/closeout-package.json with complete financial and project summary
+      - reports/final-summary.md as homeowner-friendly completion certificate
+
+      The final-summary.md should read like a professional project handoff document:
+      project description, total cost vs budget, timeline summary, all warranties listed,
+      maintenance schedule for year 1, contractor contact information for warranty claims.
+    capabilities:
+      mutates_state: true
+      writes_files: true

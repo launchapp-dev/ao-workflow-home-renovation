@@ -1,0 +1,74 @@
+# Austin TX Permit Requirements — Residential Renovation
+# Source: City of Austin Development Services Department (DSD)
+# Jurisdiction: City of Austin within city limits
+
+building_permit:
+  required_for:
+    - Structural changes (wall removal, beam installation)
+    - New construction area additions
+    - Any work that changes the occupancy or use
+  fee_basis: "Project valuation — approx $6-10 per $1,000 of construction value"
+  typical_timeline_business_days: 15
+  submission: "Online via Austin Build + Connect (abc.austintexas.gov)"
+  required_documents:
+    - Completed permit application
+    - Scope of work description
+    - Site plan (for exterior work)
+    - Construction drawings (for structural work)
+    - Licensed contractor information
+    - Property owner authorization
+
+electrical_permit:
+  required_for:
+    - New electrical circuits
+    - Panel upgrades or new subpanels
+    - GFCI updates in kitchens and baths
+    - New outlet or switch installations
+    - Dedicated circuits for appliances
+  fee: "Flat fee schedule based on amperage and number of circuits"
+  typical_timeline_business_days: 5
+  requires_licensed_electrician: true
+  inspections_required:
+    - rough_in: "Before walls closed — all wiring, boxes, panel work"
+    - final: "With all devices, fixtures, and cover plates installed"
+
+plumbing_permit:
+  required_for:
+    - New drain lines or supply lines
+    - Moving existing plumbing
+    - Water heater replacement
+    - Adding fixtures (sinks, toilets, showers)
+  fee: "Flat fee schedule based on number of fixtures"
+  typical_timeline_business_days: 5
+  requires_licensed_plumber: true
+  inspections_required:
+    - rough_in: "Before walls closed — all supply and drain rough-in"
+    - final: "All fixtures installed and operational"
+
+mechanical_permit:
+  required_for:
+    - New HVAC equipment
+    - Ductwork modifications
+    - Exhaust fan installations (kitchen range hood, bath fans)
+    - Gas line work
+  fee: "Based on equipment tonnage and scope"
+  typical_timeline_business_days: 7
+  requires_licensed_hvac_contractor: true
+
+exemptions:
+  - Cosmetic work only (paint, flooring replacement in kind, cabinet refacing)
+  - Direct appliance replacement with no new circuits
+  - Tile replacement with no substrate changes
+
+inspections:
+  schedule_via: "Austin Build + Connect online portal or (512) 978-4000"
+  notice_required_hours: 24
+  inspection_types:
+    - id: framing
+      when: "After demo and any structural work, before insulation"
+    - id: rough_in
+      when: "After all rough-in plumbing, electrical, mechanical — before walls closed"
+    - id: insulation
+      when: "After insulation installed, before drywall"
+    - id: final
+      when: "After all work complete, ready for occupancy"

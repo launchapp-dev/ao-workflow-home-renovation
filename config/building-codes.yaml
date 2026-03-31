@@ -1,0 +1,85 @@
+# Applicable Building Codes — Austin TX Residential Renovation
+# Adopted codes: IRC 2021, NEC 2020, IPC 2021, IMC 2021 with local amendments
+
+electrical:
+  code: "NEC 2020 (NFPA 70)"
+  kitchen_requirements:
+    - "Minimum two 20A small appliance circuits (countertop outlets)"
+    - "GFCI required all countertop outlets within 6 feet of sink"
+    - "GFCI required all outlets within 6 feet of sink, bathtub, shower"
+    - "Dishwasher requires dedicated 20A circuit"
+    - "Refrigerator requires dedicated 20A circuit (recommended)"
+    - "Range requires dedicated 50A 240V circuit (gas) or 50A for electric"
+    - "Microwave requires dedicated 20A circuit if built-in"
+    - "Under-cabinet lighting on switched circuit (separate from outlets)"
+  bathroom_requirements:
+    - "GFCI required all outlets in bathroom"
+    - "Minimum one 20A circuit dedicated to bathroom outlets"
+    - "Exhaust fan required — min 50 CFM or 8 air changes per hour"
+    - "Exhaust fan must vent to exterior (not into attic)"
+    - "Heated floor thermostat must be GFCI protected"
+    - "Light above shower must be rated for wet location (IP44 minimum)"
+
+plumbing:
+  code: "IPC 2021"
+  kitchen_requirements:
+    - "Minimum 2-inch trap arm for kitchen sink"
+    - "Air gap required for dishwasher discharge to disposal/sink"
+    - "Garbage disposal requires hardwired connection (or cord with switch)"
+    - "Hot water supply to dishwasher"
+    - "Pot filler: requires dedicated cold water supply, anti-siphon vacuum breaker"
+  bathroom_requirements:
+    - "Shower floor: 1-inch per foot slope to drain"
+    - "Minimum shower size: 30x30 inches (36x36 preferred per code)"
+    - "Shower valve must be pressure-balancing or thermostatic (ASSE 1016)"
+    - "Water closet: minimum 15 inches from centerline to side wall"
+    - "Water closet: minimum 21 inches clear in front (30 inches preferred)"
+    - "Freestanding tub drain must connect to properly vented trap"
+    - "Tile shower: cement board or waterproof backer required behind tile"
+    - "Shower pan liner required for mud-set floors"
+
+structural:
+  code: "IRC 2021"
+  requirements:
+    - "Wall removal: engineer stamp required if load-bearing"
+    - "LVL beam sizing by licensed engineer for load-bearing wall openings"
+    - "Post at each end of beam must bear down to foundation"
+    - "Temporary shoring required during load-bearing wall removal"
+
+mechanical:
+  code: "IMC 2021"
+  requirements:
+    - "Kitchen range hood: minimum 100 CFM for residential, duct to exterior"
+    - "Range hood duct: smooth metal (not flex) for full runs"
+    - "Makeup air required if hood exceeds 400 CFM (fire code)"
+    - "Bath exhaust: size per ASHRAE 62.2 — minimum 50 CFM"
+
+waterproofing:
+  requirements:
+    - "Shower walls: tile backer must be waterproofed (Schluter, RedGard, or equivalent)"
+    - "Shower pan: liner or bonded waterproofing membrane required"
+    - "Wet area: minimum 6-inch tile or waterproof material above tub rim"
+    - "All penetrations through waterproofing must be sealed"
+
+inspections_required:
+  - id: framing
+    description: "After structural work, before insulation or drywall"
+    inspector: "City of Austin Building Inspection"
+  - id: rough_in_plumbing
+    description: "Before walls closed — all drain, waste, vent and supply rough-in visible"
+    inspector: "City of Austin Plumbing Inspection"
+  - id: rough_in_electrical
+    description: "Before walls closed — all wiring, boxes, panel work visible"
+    inspector: "City of Austin Electrical Inspection"
+  - id: rough_in_mechanical
+    description: "Before walls closed — ductwork and mechanical rough-in visible"
+    inspector: "City of Austin Mechanical Inspection"
+  - id: final_plumbing
+    description: "All fixtures installed and operational"
+    inspector: "City of Austin Plumbing Inspection"
+  - id: final_electrical
+    description: "All devices, fixtures, panel complete"
+    inspector: "City of Austin Electrical Inspection"
+  - id: final_building
+    description: "Project complete, ready for Certificate of Occupancy/Completion"
+    inspector: "City of Austin Building Inspection"

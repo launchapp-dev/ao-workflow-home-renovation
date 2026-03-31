@@ -1,0 +1,49 @@
+# Minimum Contractor Qualification Requirements
+
+license:
+  type: "Texas Residential Contractor"
+  required: true
+  verify_via: "TDLR (Texas Department of Licensing and Regulation)"
+  minimum_years_licensed: 3
+
+insurance:
+  general_liability:
+    minimum_coverage: 1000000  # $1M per occurrence
+    required: true
+  workers_compensation:
+    required: true
+    note: "Required for any crew with W2 employees. 1099-only subcontractors must carry their own."
+  umbrella_policy:
+    minimum_coverage: 1000000
+    preferred: true
+
+experience:
+  minimum_similar_projects: 5
+  project_type: "full kitchen or bathroom gut renovation"
+  minimum_years_business: 5
+
+references:
+  minimum_count: 3
+  recency_years: 2
+  required_project_types: ["kitchen", "bathroom"]
+  scoring_criteria:
+    - timeline_adherence  # Did they finish on time?
+    - budget_adherence    # Did they stay within bid?
+    - quality             # Would you hire them again?
+    - communication       # Were they responsive?
+    - cleanliness         # Did they maintain a clean job site?
+
+bid_requirements:
+  must_be_itemized: true
+  must_include_allowances: true
+  must_include_payment_schedule: true
+  maximum_upfront_deposit_pct: 10  # No more than 10% upfront
+  retainage_required: true
+  retainage_pct: 10  # Hold 10% until substantial completion
+
+disqualifying_factors:
+  - Active BBB complaints unresolved
+  - Any license disciplinary actions in past 3 years
+  - Requests cash payments
+  - Won't provide written contract
+  - Proposes to pull permits in homeowner's name

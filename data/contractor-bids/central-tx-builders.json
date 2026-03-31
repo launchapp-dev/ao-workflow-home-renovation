@@ -1,0 +1,106 @@
+{
+  "contractor": {
+    "name": "Central Texas Builders",
+    "contact": "Mike Henderson",
+    "phone": "(512) 881-3344",
+    "email": "mike@centraltxbuilders.com",
+    "license_number": "TRCC-67224",
+    "license_type": "Texas Residential Contractor",
+    "license_expiry": "2026-08-31",
+    "insurance": {
+      "gl_carrier": "State Farm",
+      "gl_policy": "SF-44912",
+      "gl_coverage": 500000,
+      "gl_expiry": "2026-06-30",
+      "wc_carrier": "None",
+      "wc_notes": "Owner-operated with 1099 subcontractors only"
+    },
+    "years_in_business": 4,
+    "crew_size": 2,
+    "subcontractors": {
+      "plumbing": "Various (bids project-by-project)",
+      "electrical": "R&R Electric (Lic: TECL-55102)"
+    }
+  },
+  "bid": {
+    "submitted_date": "2026-03-22",
+    "proposed_start_date": "2026-04-15",
+    "proposed_completion_date": "2026-07-30",
+    "total_bid": 64200,
+    "payment_schedule": [
+      { "milestone": "Contract signing", "pct": 30, "amount": 19260 },
+      { "milestone": "Demo complete", "pct": 30, "amount": 19260 },
+      { "milestone": "Rough-in inspection passed", "pct": 25, "amount": 16050 },
+      { "milestone": "Final completion", "pct": 15, "amount": 9630 }
+    ],
+    "line_items": {
+      "kitchen": {
+        "demolition": 1800,
+        "structural_wall_removal": 3200,
+        "rough_in_plumbing": 2800,
+        "rough_in_electrical": 3400,
+        "drywall": 2000,
+        "cabinets_allowance": 10000,
+        "countertops_allowance": 4500,
+        "backsplash_tile_allowance": 1800,
+        "appliances_allowance": 7000,
+        "flooring_allowance": 2500,
+        "plumbing_fixtures_allowance": 1000,
+        "lighting_allowance": 1200,
+        "kitchen_subtotal": 41200
+      },
+      "master_bath": {
+        "demolition": 1000,
+        "structural_toilet_closet": 800,
+        "rough_in_plumbing": 3200,
+        "rough_in_electrical": 1800,
+        "waterproofing": 1200,
+        "shower_tile_allowance": 3000,
+        "floor_tile_heated_allowance": 1500,
+        "vanity_allowance": 2500,
+        "plumbing_fixtures_allowance": 3000,
+        "lighting_allowance": 1000,
+        "bath_subtotal": 19000
+      },
+      "shared": {
+        "permits": 2500,
+        "paint": 1500,
+        "gc_overhead": 0
+      },
+      "missing_scope_items": [
+        "Asbestos testing not included",
+        "Engineering fees not included",
+        "Island countertops may need separate quote",
+        "No provision for plumbing subcontractor — TBD"
+      ]
+    },
+    "inclusions": [
+      "Labor as described",
+      "Permits (self-perform)",
+      "Dumpster"
+    ],
+    "exclusions": [
+      "Asbestos abatement",
+      "Engineering",
+      "Plumbing (will sub-bid separately)",
+      "Cleanup beyond basic debris removal"
+    ]
+  },
+  "references": [
+    {
+      "name": "Tom Bradley",
+      "phone": "(512) 774-2210",
+      "project": "Bathroom renovation, $22K",
+      "year": 2025,
+      "rating": {
+        "timeline": 5,
+        "budget": 7,
+        "quality": 7,
+        "communication": 5,
+        "cleanliness": 6,
+        "would_rehire": false
+      },
+      "comments": "Ran 3 weeks over schedule. Hard to get on the phone. Work was acceptable but not great."
+    }
+  ]
+}

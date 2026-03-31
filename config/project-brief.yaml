@@ -1,0 +1,66 @@
+# Home Renovation Project Brief — The Andersons
+# Kitchen + Master Bathroom Renovation
+# Austin, TX
+
+project:
+  name: "Anderson Kitchen + Master Bath Renovation"
+  address: "4821 Shoal Creek Blvd, Austin, TX 78756"
+  homeowner: "David and Sarah Anderson"
+  hoa: false
+  target_start_date: "2026-04-15"
+  target_completion_date: "2026-07-15"
+  total_budget: 85000
+  contingency_pct: 12
+
+kitchen:
+  current_size_sqft: 280
+  layout_change: true
+  description: >
+    Remove wall between kitchen and dining room to create open-plan layout.
+    Full gut renovation: new cabinets, countertops, appliances, flooring, lighting.
+    Upgrade electrical panel for dual ovens and EV charger (separate project but flagged).
+  style_preference: "modern farmhouse"
+  must_haves:
+    - quartz countertops
+    - island with seating (up to 4)
+    - drawer dishwasher
+    - 36-inch gas range
+    - walk-in pantry (if possible with layout)
+    - soft-close cabinetry
+  nice_to_haves:
+    - pot filler over range
+    - under-cabinet lighting
+    - wine refrigerator
+  budget_allocation: 55000
+
+master_bathroom:
+  current_size_sqft: 95
+  layout_change: false
+  description: >
+    Full gut renovation of existing master bath. Keep existing footprint.
+    Replace tub with large walk-in shower. Double vanity. Heated floors.
+    All new plumbing fixtures, tile, lighting.
+  style_preference: "spa-like, modern"
+  must_haves:
+    - walk-in shower (frameless glass, 5x3 minimum)
+    - double vanity (72-inch)
+    - heated tile floors
+    - soaking tub (freestanding, optional if budget tight)
+    - toilet closet (private toilet room)
+  nice_to_haves:
+    - steam shower option
+    - custom built-in storage
+    - smart mirror with lighting
+  budget_allocation: 30000
+
+priorities:
+  quality_vs_speed: quality  # We're not in a rush
+  budget_flexibility: some   # Can flex up to 10% for right choices
+  owner_supplied_items: []   # Contractor supplies everything
+  existing_items_to_keep: []
+
+special_considerations:
+  - House built in 1978 — potential asbestos in floor tiles and drywall compound
+  - Cast iron drain lines in kitchen may need replacement
+  - Want to maintain livability during construction (cooking outdoors is fine)
+  - Have a 6-year-old — dust and safety barriers are important

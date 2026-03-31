@@ -1,0 +1,10 @@
+schedules:
+  - id: weekly-progress
+    cron: "0 17 * * 5"
+    workflow_ref: construction-cycle
+    enabled: true
+
+  - id: permit-check
+    cron: "0 9 * * 1,4"
+    workflow_ref: permit-check
+    enabled: true
